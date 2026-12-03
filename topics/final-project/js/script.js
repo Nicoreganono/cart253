@@ -1,5 +1,8 @@
 "use strict"
 //let's try to make pool
+//make a variable for cue hit
+let c = 0;
+//make holes
 let hole1 = {
     x: 50,
     y: 50,
@@ -30,6 +33,7 @@ let hole6 = {
     y: 650,
     fill: "grey",
 }
+//make a table
 let table = {
     x: 50,
     y: 50,
@@ -37,20 +41,21 @@ let table = {
     h: 600,
     fill: "green",
 }
-
+//make the "white ball"
 let whiteBall = {
     x: 250,
     y: 350,
     s: 20,
     fill: 240,
     velocity: {
-        x: -10,
+        x: 0,
         y: 0,
     },
     acceleration: {
         z: 0.98
     }
 }
+//make the 8 ball
 let blackBall = {
     x: 250,
     y: 500,
@@ -64,6 +69,7 @@ let blackBall = {
         z: 0.98
     }
 }
+//make the first set
 let ball1 = {
     x: 250,
     y: 465,
@@ -155,6 +161,7 @@ let ball7 = {
         z: 0.98
     }
 }
+//make the second set
 let ball9 = {
     x: 260,
     y: 482.5,
@@ -258,6 +265,7 @@ function draw() {
     overlapAllHoles();
     overlapAllBalls();
     moveAllBalls();
+    cueHit();
     drawBorder();
     drawTable();
     drawAllHoles();
@@ -336,7 +344,19 @@ function moveBall(ball) {
         ball.velocity.y *= -1
     }
 }
-
+//Make the cue function with the white ball
+function cueHit() {
+    //only one hit is possible, that's why "c" exists
+    if (mouseButton.left && c === 0) {
+        whiteBall.velocity.x = (whiteBall.x - mouseX) * 0.1
+        whiteBall.velocity.y = (whiteBall.y - mouseY) * 0.1
+        c += 1
+    }
+    //temporary reset measure
+    if (key === 'r') {
+        c = 0
+    }
+}
 //Make a basic physics equation (even though this probably isn't the formula, it works)
 function overlapBall(balla, ballb) {
     let d = dist(balla.x, balla.y, ballb.x, ballb.y)
@@ -535,9 +555,7 @@ function overlapAllBalls() {
     overlapBall(ball14, ball15);
 }
 //make all the holes and balls into one function for overlapping (this one is quite long too.)
-function overlap1() {
 
-}
 function overlapAllHoles() {
     overlapHole(hole1, whiteBall);
     overlapHole(hole1, ball1);
