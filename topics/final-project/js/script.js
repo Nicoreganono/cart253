@@ -1,6 +1,35 @@
 "use strict"
 //let's try to make pool
-//set the table, so to speak
+let hole1 = {
+    x: 50,
+    y: 50,
+    fill: "grey",
+}
+let hole2 = {
+    x: 37.5,
+    y: 350,
+    fill: "grey",
+}
+let hole3 = {
+    x: 50,
+    y: 650,
+    fill: "grey",
+}
+let hole4 = {
+    x: 450,
+    y: 50,
+    fill: "grey",
+}
+let hole5 = {
+    x: 462.5,
+    y: 350,
+    fill: "grey",
+}
+let hole6 = {
+    x: 450,
+    y: 650,
+    fill: "grey",
+}
 let table = {
     x: 50,
     y: 50,
@@ -8,21 +37,20 @@ let table = {
     h: 600,
     fill: "green",
 }
-//make the "white ball"
+
 let whiteBall = {
     x: 250,
-    y: 200,
+    y: 350,
     s: 20,
     fill: 240,
     velocity: {
-        x: 50,
-        y: 10,
+        x: -10,
+        y: 0,
     },
     acceleration: {
         z: 0.98
     }
 }
-//make the 8 ball
 let blackBall = {
     x: 250,
     y: 500,
@@ -36,7 +64,6 @@ let blackBall = {
         z: 0.98
     }
 }
-//make the first set of balls
 let ball1 = {
     x: 250,
     y: 465,
@@ -128,7 +155,6 @@ let ball7 = {
         z: 0.98
     }
 }
-//make the second set of balls
 let ball9 = {
     x: 260,
     y: 482.5,
@@ -220,7 +246,7 @@ let ball15 = {
         z: 0.98
     }
 }
-//NOTE: I barely mentally mathed the positions of these balls, assuming that per row, the balls are like half a size horizontally different (if that makes sense) and about 7/8 times the size different vertically. If it works it works.
+
 
 function setup() {
     createCanvas(500, 700);
@@ -228,18 +254,17 @@ function setup() {
 
 function draw() {
     background(220);
-    //set the table for real
+
+    overlapAllHoles();
+    overlapAllBalls();
+    moveAllBalls();
     drawTable();
-    //let the balls move and collide
-    moveBall(blackBall);
-    overlapBall(whiteBall, blackBall);
-    drawBall(blackBall);
-    moveBall(whiteBall);
-    drawBall(whiteBall);
-    //Keeping it organized in the draw sections
+    drawAllHoles();
     drawAllBalls();
+
+
 }
-//let the table appear
+//allow the table to appear
 function drawTable() {
     push();
     noStroke();
@@ -248,23 +273,13 @@ function drawTable() {
     pop();
 
 }
-//make one function with every other ball in it
-function drawAllBalls() {
-    drawBall(ball1);
-    drawBall(ball2);
-    drawBall(ball3);
-    drawBall(ball4);
-    drawBall(ball5);
-    drawBall(ball6);
-    drawBall(ball7);
-    drawBall(ball9);
-    drawBall(ball10);
-    drawBall(ball11);
-    drawBall(ball12);
-    drawBall(ball13);
-    drawBall(ball14);
-    drawBall(ball15);
-
+//allow the hole to appear
+function drawHole(hole) {
+    push();
+    noStroke();
+    fill(hole.fill)
+    ellipse(hole.x, hole.y, 50)
+    pop();
 }
 //allow the ball to appear
 function drawBall(ball) {
@@ -276,44 +291,331 @@ function drawBall(ball) {
 }
 //allow the balls to move
 function moveBall(ball) {
-
     ball.x += ball.velocity.x
     ball.y += ball.velocity.y
     ball.velocity.x *= ball.acceleration.z
     ball.velocity.y *= ball.acceleration.z
-    //keep them restricted to the table (this may have to be changed at some point...)
-    if (ball.x - 10 <= table.x) {
+
+    if (ball.x - 10 <= table.x && ball.y < 343.75 && ball.y > 75) {
         ball.x = table.x + 10
         ball.velocity.x *= -1
     }
-    if (ball.x + 10 >= table.x + 400) {
+    if (ball.x - 10 <= table.x && ball.y < 625 && ball.y > 356.25) {
+        ball.x = table.x + 10
+        ball.velocity.x *= -1
+    }
+
+    if (ball.x + 10 >= table.x + 400 && ball.y < 343.75 && ball.y > 75) {
         ball.x = table.x + 390
         ball.velocity.x *= -1
     }
-    if (ball.y - 10 <= table.y) {
+    if (ball.x + 10 >= table.x + 400 && ball.y < 625 && ball.y > 356.25) {
+        ball.x = table.x + 390
+        ball.velocity.x *= -1
+    }
+    if (ball.y - 10 <= table.y && ball.x > 75 && ball.x < 425) {
         ball.y = table.y + 10
         ball.velocity.y *= -1
     }
-    if (ball.y + 10 >= table.y + 600) {
+    if (ball.y + 10 >= table.y + 600 && ball.x > 75 && ball.x < 425) {
         ball.y = table.y + 590
         ball.velocity.y *= -1
     }
 }
 
 //Make a basic physics equation (even though this probably isn't the formula, it works)
-function overlapBall(ball1, ball2) {
-    let d = dist(ball1.x, ball1.y, ball2.x, ball2.y)
-    let overlap = (d < ball1.s / 2 + ball2.s / 2);
+function overlapBall(balla, ballb) {
+    let d = dist(balla.x, balla.y, ballb.x, ballb.y)
+    let overlap = (d < balla.s / 2 + ballb.s / 2);
     if (overlap) {
         //establish the initial velocities to make them into constants
-        const k = ball1.velocity.x
-        const j = ball2.velocity.x
-        const h = ball1.velocity.y
-        const g = ball2.velocity.y
+        const k = balla.velocity.x
+        const j = ballb.velocity.x
+        const h = balla.velocity.y
+        const g = ballb.velocity.y
         //swap out the velocities (this works for perfect collisions... not so sure about hitting balls at an angle :/)
-        ball1.velocity.x = j
-        ball2.velocity.x = k
-        ball1.velocity.y = g
-        ball2.velocity.y = h
+        balla.velocity.x = j
+        ballb.velocity.x = k
+        balla.velocity.y = g
+        ballb.velocity.y = h
     }
+}
+function overlapHole(hole, ball) {
+    let d = dist(hole.x, hole.y, ball.x, ball.y)
+    let overlap = (d < 25 / 2 + ball.s / 2);
+    if (overlap && ball.s >= 5) {
+        ball.s += -1
+        ball.velocity.y *= 0.5
+        ball.velocity.x *= 0.5
+    }
+}
+//allow all the holes to appear at once
+function drawAllHoles() {
+    drawHole(hole1);
+    drawHole(hole2);
+    drawHole(hole3);
+    drawHole(hole4);
+    drawHole(hole5);
+    drawHole(hole6);
+}
+//make all the balls into one function for appearing
+function drawAllBalls() {
+    drawBall(whiteBall);
+    drawBall(ball1);
+    drawBall(ball2);
+    drawBall(ball3);
+    drawBall(ball4);
+    drawBall(ball5);
+    drawBall(ball6);
+    drawBall(ball7);
+    drawBall(blackBall);
+    drawBall(ball9);
+    drawBall(ball10);
+    drawBall(ball11);
+    drawBall(ball12);
+    drawBall(ball13);
+    drawBall(ball14);
+    drawBall(ball15);
+}
+//make all the balls into one function for moving
+function moveAllBalls() {
+    moveBall(whiteBall);
+    moveBall(ball1);
+    moveBall(ball2);
+    moveBall(ball3);
+    moveBall(ball4);
+    moveBall(ball5);
+    moveBall(ball6);
+    moveBall(ball7);
+    moveBall(blackBall);
+    moveBall(ball9);
+    moveBall(ball10);
+    moveBall(ball11);
+    moveBall(ball12);
+    moveBall(ball13);
+    moveBall(ball14);
+    moveBall(ball15);
+}
+//make all the balls into one function for overlapping (its a long one)
+function overlapAllBalls() {
+    overlapBall(whiteBall, ball1);
+    overlapBall(whiteBall, ball2);
+    overlapBall(whiteBall, ball3);
+    overlapBall(whiteBall, ball4);
+    overlapBall(whiteBall, ball5);
+    overlapBall(whiteBall, ball6);
+    overlapBall(whiteBall, ball7);
+    overlapBall(whiteBall, blackBall);
+    overlapBall(whiteBall, ball9);
+    overlapBall(whiteBall, ball10);
+    overlapBall(whiteBall, ball11);
+    overlapBall(whiteBall, ball12);
+    overlapBall(whiteBall, ball13);
+    overlapBall(whiteBall, ball14);
+    overlapBall(whiteBall, ball15);
+    overlapBall(ball1, ball2);
+    overlapBall(ball1, ball3);
+    overlapBall(ball1, ball4);
+    overlapBall(ball1, ball5);
+    overlapBall(ball1, ball6);
+    overlapBall(ball1, ball7);
+    overlapBall(ball1, blackBall);
+    overlapBall(ball1, ball9);
+    overlapBall(ball1, ball10);
+    overlapBall(ball1, ball11);
+    overlapBall(ball1, ball12);
+    overlapBall(ball1, ball13);
+    overlapBall(ball1, ball14);
+    overlapBall(ball1, ball15);
+    overlapBall(ball2, ball3);
+    overlapBall(ball2, ball4);
+    overlapBall(ball2, ball5);
+    overlapBall(ball2, ball6);
+    overlapBall(ball2, ball7);
+    overlapBall(ball2, blackBall);
+    overlapBall(ball2, ball9);
+    overlapBall(ball2, ball10);
+    overlapBall(ball2, ball11);
+    overlapBall(ball2, ball12);
+    overlapBall(ball2, ball13);
+    overlapBall(ball2, ball14);
+    overlapBall(ball2, ball15);
+    overlapBall(ball3, ball4);
+    overlapBall(ball3, ball5);
+    overlapBall(ball3, ball6);
+    overlapBall(ball3, ball7);
+    overlapBall(ball3, blackBall);
+    overlapBall(ball3, ball9);
+    overlapBall(ball3, ball10);
+    overlapBall(ball3, ball11);
+    overlapBall(ball3, ball12);
+    overlapBall(ball3, ball13);
+    overlapBall(ball3, ball14);
+    overlapBall(ball3, ball15);
+    overlapBall(ball4, ball5);
+    overlapBall(ball4, ball6);
+    overlapBall(ball4, ball7);
+    overlapBall(ball4, blackBall);
+    overlapBall(ball4, ball9);
+    overlapBall(ball4, ball10);
+    overlapBall(ball4, ball11);
+    overlapBall(ball4, ball12);
+    overlapBall(ball4, ball13);
+    overlapBall(ball4, ball14);
+    overlapBall(ball4, ball15);
+    overlapBall(ball5, ball6);
+    overlapBall(ball5, ball7);
+    overlapBall(ball5, blackBall);
+    overlapBall(ball5, ball9);
+    overlapBall(ball5, ball10);
+    overlapBall(ball5, ball11);
+    overlapBall(ball5, ball12);
+    overlapBall(ball5, ball13);
+    overlapBall(ball5, ball14);
+    overlapBall(ball5, ball15);
+    overlapBall(ball6, ball7);
+    overlapBall(ball6, blackBall);
+    overlapBall(ball6, ball9);
+    overlapBall(ball6, ball10);
+    overlapBall(ball6, ball11);
+    overlapBall(ball6, ball12);
+    overlapBall(ball6, ball13);
+    overlapBall(ball6, ball14);
+    overlapBall(ball6, ball15);
+    overlapBall(ball7, blackBall);
+    overlapBall(ball7, ball9);
+    overlapBall(ball7, ball10);
+    overlapBall(ball7, ball11);
+    overlapBall(ball7, ball12);
+    overlapBall(ball7, ball13);
+    overlapBall(ball7, ball14);
+    overlapBall(ball7, ball15);
+    overlapBall(blackBall, ball1);
+    overlapBall(blackBall, ball9);
+    overlapBall(blackBall, ball10);
+    overlapBall(blackBall, ball11);
+    overlapBall(blackBall, ball12);
+    overlapBall(blackBall, ball13);
+    overlapBall(blackBall, ball14);
+    overlapBall(blackBall, ball15);
+    overlapBall(ball9, ball10);
+    overlapBall(ball9, ball11);
+    overlapBall(ball9, ball12);
+    overlapBall(ball9, ball13);
+    overlapBall(ball9, ball14);
+    overlapBall(ball9, ball15);
+    overlapBall(ball10, ball11);
+    overlapBall(ball10, ball12);
+    overlapBall(ball10, ball13);
+    overlapBall(ball10, ball14);
+    overlapBall(ball10, ball15);
+    overlapBall(ball11, ball12);
+    overlapBall(ball11, ball13);
+    overlapBall(ball11, ball14);
+    overlapBall(ball11, ball15);
+    overlapBall(ball12, ball13);
+    overlapBall(ball12, ball14);
+    overlapBall(ball12, ball15);
+    overlapBall(ball13, ball14);
+    overlapBall(ball13, ball15);
+    overlapBall(ball14, ball15);
+}
+//make all the holes and balls into one function for overlapping (this one is quite long too.)
+function overlapAllHoles() {
+    overlapHole(hole1, whiteBall);
+    overlapHole(hole1, ball1);
+    overlapHole(hole1, ball2);
+    overlapHole(hole1, ball3);
+    overlapHole(hole1, ball4);
+    overlapHole(hole1, ball5);
+    overlapHole(hole1, ball6);
+    overlapHole(hole1, ball7);
+    overlapHole(hole1, blackBall);
+    overlapHole(hole1, ball9);
+    overlapHole(hole1, ball10);
+    overlapHole(hole1, ball11);
+    overlapHole(hole1, ball12);
+    overlapHole(hole1, ball13);
+    overlapHole(hole1, ball14);
+    overlapHole(hole1, ball15);
+    overlapHole(hole2, whiteBall);
+    overlapHole(hole2, ball1);
+    overlapHole(hole2, ball2);
+    overlapHole(hole2, ball3);
+    overlapHole(hole2, ball4);
+    overlapHole(hole2, ball5);
+    overlapHole(hole2, ball6);
+    overlapHole(hole2, ball7);
+    overlapHole(hole2, blackBall);
+    overlapHole(hole2, ball9);
+    overlapHole(hole2, ball10);
+    overlapHole(hole2, ball11);
+    overlapHole(hole2, ball12);
+    overlapHole(hole2, ball13);
+    overlapHole(hole2, ball14);
+    overlapHole(hole2, ball15);
+    overlapHole(hole3, whiteBall);
+    overlapHole(hole3, ball1);
+    overlapHole(hole3, ball2);
+    overlapHole(hole3, ball3);
+    overlapHole(hole3, ball4);
+    overlapHole(hole3, ball5);
+    overlapHole(hole3, ball6);
+    overlapHole(hole3, ball7);
+    overlapHole(hole3, blackBall);
+    overlapHole(hole3, ball9);
+    overlapHole(hole3, ball10);
+    overlapHole(hole3, ball11);
+    overlapHole(hole3, ball12);
+    overlapHole(hole3, ball13);
+    overlapHole(hole3, ball14);
+    overlapHole(hole3, ball15);
+    overlapHole(hole4, whiteBall);
+    overlapHole(hole4, ball1);
+    overlapHole(hole4, ball2);
+    overlapHole(hole4, ball3);
+    overlapHole(hole4, ball4);
+    overlapHole(hole4, ball5);
+    overlapHole(hole4, ball6);
+    overlapHole(hole4, ball7);
+    overlapHole(hole4, blackBall);
+    overlapHole(hole4, ball9);
+    overlapHole(hole4, ball10);
+    overlapHole(hole4, ball11);
+    overlapHole(hole4, ball12);
+    overlapHole(hole4, ball13);
+    overlapHole(hole4, ball14);
+    overlapHole(hole4, ball15);
+    overlapHole(hole5, whiteBall);
+    overlapHole(hole5, ball1);
+    overlapHole(hole5, ball2);
+    overlapHole(hole5, ball3);
+    overlapHole(hole5, ball4);
+    overlapHole(hole5, ball5);
+    overlapHole(hole5, ball6);
+    overlapHole(hole5, ball7);
+    overlapHole(hole5, blackBall);
+    overlapHole(hole5, ball9);
+    overlapHole(hole5, ball10);
+    overlapHole(hole5, ball11);
+    overlapHole(hole5, ball12);
+    overlapHole(hole5, ball13);
+    overlapHole(hole5, ball14);
+    overlapHole(hole5, ball15);
+    overlapHole(hole6, whiteBall);
+    overlapHole(hole6, ball1);
+    overlapHole(hole6, ball2);
+    overlapHole(hole6, ball3);
+    overlapHole(hole6, ball4);
+    overlapHole(hole6, ball5);
+    overlapHole(hole6, ball6);
+    overlapHole(hole6, ball7);
+    overlapHole(hole6, blackBall);
+    overlapHole(hole6, ball9);
+    overlapHole(hole6, ball10);
+    overlapHole(hole6, ball11);
+    overlapHole(hole6, ball12);
+    overlapHole(hole6, ball13);
+    overlapHole(hole6, ball14);
+    overlapHole(hole6, ball15);
 }
