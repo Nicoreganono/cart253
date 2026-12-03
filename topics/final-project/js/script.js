@@ -20,21 +20,23 @@ let whiteBall = {
         z: 0.98
     }
 }
-
-let blackBall = {
-    x: 250,
-    y: 500,
-    s: 20,
-    fill: 10,
-    velocity: {
-        x: 10,
-        y: 50,
-    },
-    acceleration: {
-        z: 0.98
-    }
+let balls = []
+function createBall() {
+    const newBall = {
+        x: 250,
+        y: 500,
+        s: 20,
+        fill: 10,
+        velocity: {
+            x: 0,
+            y: 0,
+        },
+        acceleration: {
+            z: 0.98
+        }
+    };
+    return newBall;
 }
-
 
 
 function setup() {
@@ -43,11 +45,19 @@ function setup() {
 
 function draw() {
     background(220);
-    moveBall(blackBall);
-    moveBall(whiteBall);
-    overlapBall(whiteBall, blackBall);
     drawTable();
-    drawBall(blackBall);
+    const ball = createBall();
+    balls.push(ball);
+    if (balls.length < 15) {
+
+    }
+    for (let ball of balls) {
+        moveBall(ball);
+        overlapBall(whiteBall, ball);
+        drawBall(ball);
+    }
+
+    moveBall(whiteBall);
     drawBall(whiteBall);
 
 
