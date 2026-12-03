@@ -258,6 +258,7 @@ function draw() {
     overlapAllHoles();
     overlapAllBalls();
     moveAllBalls();
+    drawBorder();
     drawTable();
     drawAllHoles();
     drawAllBalls();
@@ -273,12 +274,25 @@ function drawTable() {
     pop();
 
 }
+//give it a nice border
+function drawBorder() {
+    push();
+    noStroke();
+    fill(190, 180, 100);
+    rect(table.x - 40, table.y - 40, table.l + 80, table.h + 80, 30);
+    pop();
+}
 //allow the hole to appear
 function drawHole(hole) {
     push();
     noStroke();
     fill(hole.fill)
     ellipse(hole.x, hole.y, 50)
+    pop();
+    push();
+    noStroke();
+    fill(50)
+    ellipse(hole.x, hole.y, 30)
     pop();
 }
 //allow the ball to appear
@@ -521,6 +535,9 @@ function overlapAllBalls() {
     overlapBall(ball14, ball15);
 }
 //make all the holes and balls into one function for overlapping (this one is quite long too.)
+function overlap1() {
+
+}
 function overlapAllHoles() {
     overlapHole(hole1, whiteBall);
     overlapHole(hole1, ball1);
