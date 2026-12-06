@@ -1,5 +1,7 @@
 "use strict"
 //let's try to make pool
+//make the pool state
+let state = "pool";
 //make a variable for cue hit
 let c = 0;
 //make holes
@@ -305,8 +307,21 @@ let ball15 = {
 function setup() {
     createCanvas(700, 700);
 }
-
 function draw() {
+    if (state === "pool") {
+        pool();
+    }
+    else if (state === "hell") {
+        hell();
+    }
+}
+//make the hell escape a game section
+function hell() {
+    background(130, 140, 133)
+
+}
+//make the pool game section
+function pool() {
     background(220);
     addAllScores();
     scoreBlack();
@@ -318,7 +333,7 @@ function draw() {
     drawTable();
     drawAllHoles();
     drawAllBalls();
-    drawCue();
+    goToHell();
 
 
 }
@@ -494,6 +509,13 @@ function scoreBlack() {
         blackBall.s = 20;
 
     }
+}
+//self explanatory (when the white ball falls, it gets sent to hell)
+function goToHell() {
+    if (whiteBall.s < 0.05) {
+        whiteBall.s = 20;
+        state = "hell"
+    };
 }
 
 function addAllScores() {
