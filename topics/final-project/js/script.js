@@ -309,6 +309,7 @@ function setup() {
 function draw() {
     background(220);
     addAllScores();
+    scoreBlack();
     overlapAllHoles();
     overlapAllBalls();
     moveAllBalls();
@@ -457,12 +458,42 @@ function overlapHole(hole, ball) {
         ball.velocity.x = (hole.x - ball.x) * 0.1
     }
 }
+//make a function for when the balls get sucked into the hole they get tallied to the rightr
 function addScore(ball) {
     if (ball.s < 0.05) {
         ball.s = 20;
         ball.x = ball.fx;
         ball.y = ball.fy;
     };
+}
+//make a function to determine what happens with the black ball depending on what's been scored
+function scoreBlack() {
+    //scores
+    if (ball1.x + ball2.x + ball3.x + ball4.x + ball5.x + ball6.x + ball7.x > 4000 && blackBall.s < 0.05) {
+        blackBall.x = 600;
+        blackBall.y = 350;
+        blackBall.s = 20;
+    }
+    //resets
+    else if (ball1.x + ball2.x + ball3.x + ball4.x + ball5.x + ball6.x + ball7.x < 4000 && blackBall.s < 0.05) {
+        blackBall.x = 250;
+        blackBall.y = 200;
+        blackBall.s = 20;
+
+    }
+    //scores
+    if (ball9.x + ball10.x + ball11.x + ball12.x + ball13.x + ball14.x + ball15.x < 4000 && blackBall.s < 0.05) {
+        blackBall.x = 600;
+        blackBall.y = 350;
+        blackBall.s = 20;
+    }
+    //resets
+    else if (ball9.x + ball10.x + ball11.x + ball12.x + ball13.x + ball14.x + ball15.x < 4000 && blackBall.s < 0.05) {
+        blackBall.x = 250;
+        blackBall.y = 200;
+        blackBall.s = 20;
+
+    }
 }
 
 function addAllScores() {
