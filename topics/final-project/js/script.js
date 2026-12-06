@@ -270,7 +270,7 @@ function draw() {
     drawTable();
     drawAllHoles();
     drawAllBalls();
-
+    drawCue();
 
 }
 //allow the table to appear
@@ -309,6 +309,18 @@ function drawBall(ball) {
     strokeWeight(2);
     fill(ball.fill)
     ellipse(ball.x, ball.y, ball.s)
+    pop();
+}
+//make a visible cue (I might scrap this, it's surprisingly complicated)
+function drawCue() {
+    push();
+    let x = map(mouseX, 0, 500, -250, 750);
+    let y = map(mouseY, 0, 700, -350, 1050);
+    let x1 = map(whiteBall.x, 0, 500, 250, 750);
+    let y1 = map(whiteBall.y, 0, 700, 350, 1050);
+    rotate(x / 1000);
+    line(mouseX, mouseY, mouseX - 200, mouseY - 200);
+
     pop();
 }
 //allow the balls to move
@@ -374,13 +386,14 @@ function overlapBall(balla, ballb) {
         ballb.velocity.y = h
     }
 }
+//make a function that makes the balls be sucked into the holes
 function overlapHole(hole, ball) {
     let d = dist(hole.x, hole.y, ball.x, ball.y)
     let overlap = (d < 25 / 2 + ball.s / 2);
-    if (overlap && ball.s >= 5) {
-        ball.s += -1
-        ball.velocity.y *= 0.5
-        ball.velocity.x *= 0.5
+    if (overlap) {
+        ball.s *= 0.9
+        ball.velocity.y = (hole.y - ball.y) * 0.1
+        ball.velocity.x = (hole.x - ball.x) * 0.1
     }
 }
 //allow all the holes to appear at once
