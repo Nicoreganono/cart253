@@ -76,14 +76,20 @@ let ball1 = {
     y: 465,
     s: 20,
     fill: "yellow",
+    //make the position variable
     velocity: {
         x: 0,
         y: 0,
     },
+    //make the speed variable
     acceleration: {
         z: 0.98
     },
+    //establish an identifiable distinction to the ball
     id: '1',
+    //establish a final position for the ball
+    fx: 530,
+    fy: 50,
 }
 let ball2 = {
     x: 270,
@@ -98,6 +104,8 @@ let ball2 = {
         z: 0.98
     },
     id: '2',
+    fx: 550,
+    fy: 50
 }
 let ball3 = {
     x: 290,
@@ -112,6 +120,8 @@ let ball3 = {
         z: 0.98
     },
     id: '3',
+    fx: 570,
+    fy: 50
 }
 let ball4 = {
     x: 250,
@@ -126,6 +136,8 @@ let ball4 = {
         z: 0.98
     },
     id: '4',
+    fx: 590,
+    fy: 50
 }
 let ball5 = {
     x: 210,
@@ -140,6 +152,8 @@ let ball5 = {
         z: 0.98
     },
     id: '5',
+    fx: 610,
+    fy: 50
 }
 let ball6 = {
     x: 230,
@@ -154,6 +168,8 @@ let ball6 = {
         z: 0.98
     },
     id: '6',
+    fx: 630,
+    fy: 50
 }
 let ball7 = {
     x: 260,
@@ -168,6 +184,8 @@ let ball7 = {
         z: 0.98
     },
     id: '7',
+    fx: 650,
+    fy: 50
 }
 //make the second set
 let ball9 = {
@@ -183,6 +201,8 @@ let ball9 = {
         z: 0.98
     },
     id: '9',
+    fx: 530,
+    fy: 650
 }
 let ball10 = {
     x: 280,
@@ -197,6 +217,8 @@ let ball10 = {
         z: 0.98
     },
     id: '10',
+    fx: 550,
+    fy: 650
 }
 let ball11 = {
     x: 270,
@@ -211,6 +233,8 @@ let ball11 = {
         z: 0.98
     },
     id: '11',
+    fx: 570,
+    fy: 650
 }
 let ball12 = {
     x: 230,
@@ -225,6 +249,8 @@ let ball12 = {
         z: 0.98
     },
     id: '12',
+    fx: 590,
+    fy: 650
 }
 let ball13 = {
     x: 220,
@@ -239,6 +265,8 @@ let ball13 = {
         z: 0.98
     },
     id: '13',
+    fx: 610,
+    fy: 650
 }
 let ball14 = {
     x: 240,
@@ -253,6 +281,8 @@ let ball14 = {
         z: 0.98
     },
     id: '14',
+    fx: 630,
+    fy: 650
 }
 let ball15 = {
     x: 240,
@@ -267,16 +297,18 @@ let ball15 = {
         z: 0.98
     },
     id: '15',
+    fx: 650,
+    fy: 650
 }
 
 
 function setup() {
-    createCanvas(500, 700);
+    createCanvas(700, 700);
 }
 
 function draw() {
     background(220);
-
+    addAllScores();
     overlapAllHoles();
     overlapAllBalls();
     moveAllBalls();
@@ -286,6 +318,7 @@ function draw() {
     drawAllHoles();
     drawAllBalls();
     drawCue();
+
 
 }
 //allow the table to appear
@@ -350,6 +383,7 @@ function drawCue() {
 
     pop();
 }
+
 //allow the balls to move
 function moveBall(ball) {
     ball.x += ball.velocity.x
@@ -422,6 +456,30 @@ function overlapHole(hole, ball) {
         ball.velocity.y = (hole.y - ball.y) * 0.1
         ball.velocity.x = (hole.x - ball.x) * 0.1
     }
+}
+function addScore(ball) {
+    if (ball.s < 0.05) {
+        ball.s = 20;
+        ball.x = ball.fx;
+        ball.y = ball.fy;
+    };
+}
+
+function addAllScores() {
+    addScore(ball1);
+    addScore(ball2);
+    addScore(ball3);
+    addScore(ball4);
+    addScore(ball5);
+    addScore(ball6);
+    addScore(ball7);
+    addScore(ball9);
+    addScore(ball10);
+    addScore(ball11);
+    addScore(ball12);
+    addScore(ball13);
+    addScore(ball14);
+    addScore(ball15);
 }
 //allow all the holes to appear at once
 function drawAllHoles() {
