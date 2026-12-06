@@ -67,7 +67,8 @@ let blackBall = {
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '8',
 }
 //make the first set
 let ball1 = {
@@ -81,20 +82,22 @@ let ball1 = {
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '1',
 }
 let ball2 = {
     x: 270,
     y: 500,
     s: 20,
-    fill: "blue",
+    fill: "skyblue",
     velocity: {
         x: 0,
         y: 0,
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '2',
 }
 let ball3 = {
     x: 290,
@@ -107,7 +110,8 @@ let ball3 = {
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '3',
 }
 let ball4 = {
     x: 250,
@@ -120,7 +124,8 @@ let ball4 = {
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '4',
 }
 let ball5 = {
     x: 210,
@@ -133,7 +138,8 @@ let ball5 = {
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '5',
 }
 let ball6 = {
     x: 230,
@@ -146,7 +152,8 @@ let ball6 = {
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '6',
 }
 let ball7 = {
     x: 260,
@@ -159,7 +166,8 @@ let ball7 = {
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '7',
 }
 //make the second set
 let ball9 = {
@@ -173,20 +181,22 @@ let ball9 = {
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '9',
 }
 let ball10 = {
     x: 280,
     y: 517.5,
     s: 20,
-    fill: "blue",
+    fill: "skyblue",
     velocity: {
         x: 0,
         y: 0,
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '10',
 }
 let ball11 = {
     x: 270,
@@ -199,7 +209,8 @@ let ball11 = {
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '11',
 }
 let ball12 = {
     x: 230,
@@ -212,7 +223,8 @@ let ball12 = {
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '12',
 }
 let ball13 = {
     x: 220,
@@ -225,7 +237,8 @@ let ball13 = {
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '13',
 }
 let ball14 = {
     x: 240,
@@ -238,7 +251,8 @@ let ball14 = {
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '14',
 }
 let ball15 = {
     x: 240,
@@ -251,7 +265,8 @@ let ball15 = {
     },
     acceleration: {
         z: 0.98
-    }
+    },
+    id: '15',
 }
 
 
@@ -307,8 +322,20 @@ function drawHole(hole) {
 function drawBall(ball) {
     push();
     strokeWeight(2);
-    fill(ball.fill)
-    ellipse(ball.x, ball.y, ball.s)
+    fill(ball.fill);
+    ellipse(ball.x, ball.y, ball.s);
+    fill("black")
+    textAlign(CENTER);
+    //I accidentally fixed this. For some reason "ball.id" couldn't be recognized as a proper text variable. Brackets apparently mean the code won't FUCK with me (sorry this made me kinda mad).
+    text([ball.id], ball.x, ball.y + 5);
+    pop();
+}
+//allow the black ball to have brighter text
+function blackText() {
+    push();
+    fill("white");
+    textAlign(CENTER);
+    text(8, blackBall.x, blackBall.y + 5);
     pop();
 }
 //make a visible cue (I might scrap this, it's surprisingly complicated)
@@ -416,6 +443,7 @@ function drawAllBalls() {
     drawBall(ball6);
     drawBall(ball7);
     drawBall(blackBall);
+    blackText();
     drawBall(ball9);
     drawBall(ball10);
     drawBall(ball11);
