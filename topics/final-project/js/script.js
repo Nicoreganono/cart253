@@ -4,6 +4,8 @@
 let state = "pool";
 //make a variable for cue hit
 let c = 0;
+//make a variable for jumping
+let j = 0;
 //make holes
 let hole1 = {
     x: 50,
@@ -54,8 +56,10 @@ let whiteBall = {
         y: 0,
     },
     acceleration: {
+        y: 0.12,
         z: 0.98
-    }
+    },
+    id: '0'
 }
 //make the 8 ball
 let blackBall = {
@@ -302,7 +306,14 @@ let ball15 = {
     fx: 650,
     fy: 650
 }
+let hellFloor = {
+    x: -1000,
+    y: 600,
+    l: 2700,
+    h: 300,
+    fill: "darkblue"
 
+}
 
 function setup() {
     createCanvas(700, 700);
@@ -318,6 +329,10 @@ function draw() {
 //make the hell escape a game section
 function hell() {
     background(130, 140, 133)
+    moveInHell();
+    appearInHell();
+    drawHellFloor();
+
 
 }
 //make the pool game section
@@ -345,6 +360,14 @@ function drawTable() {
     rect(table.x, table.y, table.l, table.h);
     pop();
 
+}
+//make the floor of hell
+function drawHellFloor() {
+    push();
+    noStroke();
+    fill(hellFloor.fill);
+    rect(hellFloor.x, hellFloor.y, hellFloor.l, hellFloor.h);
+    pop();
 }
 //give it a nice border
 function drawBorder() {
@@ -377,6 +400,14 @@ function drawBall(ball) {
     textAlign(CENTER);
     //I accidentally fixed this. For some reason "ball.id" couldn't be recognized as a proper text variable. Brackets apparently mean the code won't FUCK with me (sorry this made me kinda mad).
     text([ball.id], ball.x, ball.y + 5);
+    pop();
+}
+//allow the hell ball to appear
+function appearInHell() {
+    push();
+    strokeWeight(2);
+    fill(whiteBall.fill);
+    ellipse(whiteBall.x, whiteBall.y, whiteBall.s);
     pop();
 }
 //allow the black ball to have brighter text
@@ -431,6 +462,32 @@ function moveBall(ball) {
     if (ball.y + 10 >= table.y + 600 && ball.x > 75 && ball.x < 425) {
         ball.y = table.y + 590
         ball.velocity.y *= -1
+    }
+}
+//Make controls for the player in hell
+function moveInHell() {
+    whiteBall.y += whiteBall.velocity.y;
+    whiteBall.velocity.y += whiteBall.acceleration.y;
+    if (keyIsDown(LEFT_ARROW)) {
+        whiteBall.velocity.x = 5
+        whiteBall.x -= whiteBall.velocity.x;
+    }
+    if (keyIsDown(RIGHT_ARROW)) {
+        whiteBall.velocity.x = 5
+        whiteBall.x += whiteBall.velocity.x;
+    }
+    //allow it to jump once after touching a platform
+    if (keyIsDown(UP_ARROW) && j < 1) {
+        whiteBall.velocity.y = -5
+        //this part is to make sure its not stuck on platforms
+        whiteBall.y -= 15
+        //and this part to make sure it knows it already jumped
+        j += 1
+    }
+    if (whiteBall.y + 10 > hellFloor.y) {
+        whiteBall.velocity.y = 0
+        whiteBall.y = hellFloor.y - 10
+        j = 0
     }
 }
 //Make the cue function with the white ball
@@ -514,6 +571,8 @@ function scoreBlack() {
 function goToHell() {
     if (whiteBall.s < 0.05) {
         whiteBall.s = 20;
+        whiteBall.x = 200;
+        whiteBall.y = 50;
         state = "hell"
     };
 }
