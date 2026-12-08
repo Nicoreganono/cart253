@@ -6,6 +6,16 @@ let state = "pool";
 let c = 0;
 //make a variable for jumping
 let j = 0;
+//make the dialogue strings
+let firstString1 = ["So you finally fell.", "Hell. And well, it seems they've decided theyre done with you.", "You'll see real soon, trust me.", "I'll tell you if you make it out alive first."]
+let firstString2 = ["Where is this...? What's even happening?", "What are you talking about?", "Who are you?"]
+let firstStringIndex1 = 0;
+let firstStringIndex2 = 0;
+//make the source of the line of dialogue
+let source = {
+    x: undefined,
+    y: undefined,
+}
 //make holes
 let hole1 = {
     x: 50,
@@ -60,6 +70,27 @@ let whiteBall = {
         z: 0.98
     },
     id: '0'
+}
+//make... another "white ball"?
+let whiteBall2 = {
+    x: 500,
+    y: 590,
+    s: 20,
+    fill: 230,
+}
+//make the devourer of souls
+let soulEater = {
+    x: 600,
+    y: 500,
+    s: 120,
+    fill: "#360c06",
+    velocity: {
+        x: 0,
+        y: 0,
+    },
+    acceleration: {
+        z: 0.98
+    },
 }
 //make the 8 ball
 let blackBall = {
@@ -330,9 +361,11 @@ function draw() {
 function hell() {
     background(130, 140, 133)
     moveInHell();
-    appearInHell();
+    appearInHell(whiteBall);
+    appearInHell(whiteBall2);
+    dialogue1();
     drawHellFloor();
-
+    drawSoulEater();
 
 }
 //make the pool game section
@@ -403,13 +436,50 @@ function drawBall(ball) {
     pop();
 }
 //allow the hell ball to appear
-function appearInHell() {
+function appearInHell(ball) {
     push();
     strokeWeight(2);
-    fill(whiteBall.fill);
-    ellipse(whiteBall.x, whiteBall.y, whiteBall.s);
+    fill(ball.fill);
+    ellipse(ball.x, ball.y, ball.s);
     pop();
 }
+//allow the soul eater to appear
+function drawSoulEater() {
+    push();
+    noStroke();
+    fill(soulEater.fill);
+    ellipse(soulEater.x, soulEater.y, soulEater.s);
+    pop();
+}
+//allow dialogue to happen
+function dialogue1() {
+    let currentLine = firstString1[0]
+    let currentLine1 = firstString1[firstStringIndex1]
+    let currentLine2 = firstString2[firstStringIndex2]
+    function mouseClicked() {
+
+        if (firstStringIndex1 === firstStringIndex2) {
+            firstStringIndex1 += 1
+            source.x = whiteBall.x
+            source.y = whiteBall.y
+            currentLine = currentLine1
+        }
+    } function mouseClicked() {
+        if (firstStringIndex1 > firstStringIndex2) {
+            firstStringIndex2 += 1
+            source.x = whiteBall2.x
+            source.y = whiteBall2.y
+            currentLine = currentLine2
+        }
+    }
+    push();
+    textSize(12);
+    textAlign(CENTER, CENTER);
+    text(currentLine, source.x, source.y);
+    pop();
+
+}
+
 //allow the black ball to have brighter text
 function blackText() {
     push();
