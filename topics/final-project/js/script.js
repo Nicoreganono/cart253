@@ -484,6 +484,22 @@ function draw() {
     else if (state === "gameOver") {
         gameOver();
     }
+    else if (state === "win") {
+        win();
+    }
+}
+//make a win screen
+function win() {
+    background("#9ac6d5");
+
+    push();
+    textAlign(CENTER);
+    fill("#000000");
+    textSize(48);
+    text("Congratulations! You've won.", width / 2, height / 2)
+    textSize(16);
+    text("...you can refresh if you want to try again", width / 2, (height / 2) + 50)
+    pop();
 }
 //make a game over screen
 function gameOver() {
@@ -900,6 +916,7 @@ function scoreBlack() {
         blackBall.x = 600;
         blackBall.y = 350;
         blackBall.s = 20;
+        state = "win"
     }
     //resets
     else if (ball1.x + ball2.x + ball3.x + ball4.x + ball5.x + ball6.x + ball7.x < 4000 && blackBall.s < 0.05) {
@@ -913,6 +930,7 @@ function scoreBlack() {
         blackBall.x = 600;
         blackBall.y = 350;
         blackBall.s = 20;
+        state = "win"
     }
     //resets
     else if (ball9.x + ball10.x + ball11.x + ball12.x + ball13.x + ball14.x + ball15.x < 4000 && blackBall.s < 0.05) {
