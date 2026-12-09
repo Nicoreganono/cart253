@@ -48,6 +48,11 @@ let hole6 = {
     y: 650,
     fill: "grey",
 }
+let escapeHole = {
+    x: 600,
+    y: 100,
+    fill: "white"
+}
 //make a table
 let table = {
     x: 50,
@@ -554,6 +559,19 @@ function drawHole(hole) {
     ellipse(hole.x, hole.y, 30)
     pop();
 }
+//allow the escape to appear
+function drawEscapeHole() {
+    push();
+    noStroke();
+    fill(escapeHole.fill)
+    ellipse(escapeHole.x, escapeHole.y, 50)
+    pop();
+    push();
+    noStroke();
+    fill(200)
+    ellipse(escapeHole.x, escapeHole.y, 30)
+    pop();
+}
 //allow the ball to appear
 function drawBall(ball) {
     push();
@@ -613,8 +631,12 @@ function dialogue1() {
     }
     //this is where it starts the sequence
     if (firstString.length < firstStringIndex) {
+        goBack();
+        overlapEscapeHole();
         moveInHell();
         soulHover();
+        standAllPlats();
+        drawEscapeHole();
         drawSoulEater();
         drawAllHellPlats();
     }
@@ -709,6 +731,23 @@ function soulHover() {
     soulEater.velocity.x = (whiteBall.x - soulEater.x) * soulEater.acceleration.z
     soulEater.velocity.y = (whiteBall.y - soulEater.y) * soulEater.acceleration.z
 }
+//establish a collision function for the hell platforms
+function platStand(hellPlat) {
+    if (whiteBall.x > hellPlat.x && whiteBall.x < hellPlat.x + hellPlat.l && whiteBall.y < hellPlat.y + 10 && whiteBall.y > hellPlat.y - 10) {
+        //make the soul stick to the platform
+        whiteBall.y = hellPlat.y
+        //make it not move vertically anymore
+        whiteBall.acceleration.y = 0
+        whiteBall.velocity.y = 0
+        //reset its jump count
+        j = 0
+    }
+    else {
+        //reset it's gravity
+        whiteBall.acceleration.y = 0.12
+
+    }
+}
 //Make the cue function with the white ball
 function cueHit() {
     //only one hit is possible, that's why "c" exists
@@ -747,6 +786,17 @@ function overlapHole(hole, ball) {
         ball.s *= 0.9
         ball.velocity.y = (hole.y - ball.y) * 0.1
         ball.velocity.x = (hole.x - ball.x) * 0.1
+    }
+}
+//make a function that makes the escape hole escapable
+function overlapEscapeHole() {
+    let d = dist(escapeHole.x, escapeHole.y, whiteBall.x, whiteBall.y)
+    let overlap = (d < 25 / 2 + whiteBall.s / 2);
+    if (overlap) {
+        whiteBall.s *= 0.9
+        whiteBall.velocity.y = (escapeHole.y - whiteBall.y) * 0.1
+        whiteBall.velocity.x = (escapeHole.x - whiteBall.x) * 0.1
+        whiteBall.acceleration.y = 0.1
     }
 }
 //make a function for when the balls get sucked into the hole they get tallied to the rightr
@@ -793,6 +843,15 @@ function goToHell() {
         whiteBall.x = 200;
         whiteBall.y = 590;
         state = "hell"
+    };
+}
+//self explanatory (when the white ball escapes, it gets sent back)
+function goBack() {
+    if (whiteBall.s < 0.05) {
+        whiteBall.s = 20;
+        whiteBall.x = 250;
+        whiteBall.y = 200;
+        state = "pool"
     };
 }
 
@@ -874,6 +933,21 @@ function moveAllBalls() {
     moveBall(ball13);
     moveBall(ball14);
     moveBall(ball15);
+}
+//make all the standing platforms into one function for collisions
+function standAllPlats() {
+    platStand(hellPlat1);
+    platStand(hellPlat2);
+    platStand(hellPlat3);
+    platStand(hellPlat4);
+    platStand(hellPlat5);
+    platStand(hellPlat6);
+    platStand(hellPlat7);
+    platStand(hellPlat8);
+    platStand(hellPlat9);
+    platStand(hellPlat10);
+    platStand(hellPlat11);
+    platStand(hellPlat12);
 }
 //make all the balls into one function for overlapping (its a long one)
 function overlapAllBalls() {
