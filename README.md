@@ -112,3 +112,11 @@ I reused code from previous projects and implemented parameters within them to m
 [Self violence-Code](https://nicoreganono.github.io/cart253/topics/prototypes/arrays-3/js/script.js)
 
 I immediately thought of particles when arrays came into the picture, it was hard to represent much else. Arrays allow for further detailed and more complicated code, in a good way.
+
+## Final Project
+
+[Pool](https://nicoreganono.github.io/cart253/topics/final-project/)
+![](./images/pool.png)
+[To infinity loops-Code](https://nicoreganono.github.io/cart253/topics/final-project/js/script.js)
+
+This is the culmination of most of what I've learned in this class. Please give it a look, I'm very proud of it.

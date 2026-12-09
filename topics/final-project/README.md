@@ -1,12 +1,12 @@
-# The violence
+# Pool
 
 Nicola Fournier
 
-[View this project online](https://nicoreganono.github.io/cart253/topics/prototypes/arrays-2)
+[View this project online](https://nicoreganono.github.io/cart253/topics/final-project/)
 
 ## Description
 
-A gun that shoots bullets that pop bubbles. fairly simple.
+This game of pool overshadows the dark truth lying underneath. But then again, it can just be pool.
 
 ## Attribution
 
