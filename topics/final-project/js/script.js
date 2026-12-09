@@ -14,8 +14,16 @@ let hellCount = 0;
 //make the dialogue strings
 let firstString = ["So you finally fell.", "Where is this...? What's even happening?", "Hell. And well, it seems they've decided theyre done with you.", "What are you talking about?", "You'll see real soon, trust me.", "Who are you?", "I'll tell you if you make it out alive first."]
 let firstStringIndex = 0;
-let secondString = ["Welcome back.", "What the hell was that!?", "One of these pricks' soul eaters.", "Does it really do what it says it does?", "You don't wanna know, I'm sure.", "Again, who are you?", "...", "Well? You said you'd say!", "You... and I too, we... are dead.", "...what?", "If that wasn't obvious to you, I don't know what to say. Ready yourself."]
+let secondString = ["Welcome back.", "What the hell was that!?", "It's the soul eater.", "Does it really do what it says it does?", "You don't wanna know, I'm sure.", "Again, who are you?", "...", "Well? You said you'd say!", "You... and I too, we... are dead.", "...What?", "If that wasn't obvious to you, I don't know what to say. Ready yourself."]
 let secondStringIndex = 0;
+let thirdString = ["You sure can move!", "Cut the shit.", "...", "What is this. We're dead, you say?", "Yes.", "That answers BARELY anything!!", "...", "How come the soul eater doesn't go for you?", "Been here long enough.", "So what, you're part of the background? I can SEE you.", "It gets used to its environment with smell.", "...Like a guard dog.", "More like a ravenous beast who can't see.", "That's ridiculous. Why pool?? Who is playing??", "No one can say, it's beyond our grasp.", "That can't be. I've got to find out, there has to be an answer.", "...you'll go mad if you're not careful.", "You're mad for giving up in a place like this.", "I couldn't grasp it. Don't let it grasp you."]
+let thirdStringIndex = 0;
+let fourthString = ["...So, found anything?", "The sky. It's off. If you can even call that a sky.", "How so?", "It sees me. I don't know how I know but I know.", "...That makes very little sense pal.", "Yeah? How about you? You barely know anything.", "I've been surviving. Not exploring.", "Sounds like you're just a coward to me.", "...", "I'm going back.", "...Good luck kid. You'll find what you seek, I'm sure.", "...Sorry old man. I didn't mean all that.", "No, you're right, you're right.", "...", "I've been afraid of eternal torment. But this is no different.", "...That's right.", "I'll do some searching of my own. We may meet again... or not.", "For your sake, I hope we do."]
+let fourthStringIndex = 0;
+let fifthString = ["*huff*... *huff*...", "Old man! You okay?", "*huff*... Yeah kid... I'm peachy.", "You sound exhausted... and you look off.", "Pretty mean of ya.", "No seriously, what happened??", "Got chased. By the soul eater.", "I thought it couldn't smell you?", "Well, moving makes you smell apparently.", "What did you do??", "I explored. Gotta say, can't say I liked what I saw", "What did you see...?", "Well, let's say I saw the reason why you're searching for an answer.", "...did you see it happen? Someone getting devoured?", "That's right. But it's beyond a second death...", "...", "You stop existing... entirely.", "What?! How?? How do you know that??", "I was close enough to hear it speak to it's food.", "It...?", "The soul eater. It whispers...", "...", "'Close thine eyes, lost one... you shall forget.'", "...?", "'Forget thy pain. Thy sorrows. Everyone... will do the same.'", "...Eloquent ass beast.", "This is serious kid! That's erasure accross time and space!", "You can't be sure of that.", "I only remember it's words. Not it's victim.", "...shit...", "You've got to find a way out. It grows stronger.", "I will. You better stay put, or you might be next.", "No promises... Here it comes!"]
+let fifthStringIndex = 0;
+let sixthString = ["I got it... I FUCKING GOT IT.", "You're watching now, aren't you.", "You're the one who has my life in the balance.", "...", "Why.", "Why does some MONSTER like you...", "Get to toy with me?", "In this lonely space, I alone??", "The only one being tormented like this??", "Fuck this. I won't take this.", "You don't get to control me anymore.", "I'll find some other way out...", "Even if it means death."]
+let sixthStringIndex = 0;
 //make the source of the line of dialogue
 let source = {
     x: 500,
@@ -542,6 +550,34 @@ function hell() {
         dialogue2();
         drawHellFloor();
     }
+    if (hellCount === 2) {
+        drawEscapeHole();
+        appearInHell(whiteBall);
+        appearInHell(whiteBall2);
+        dialogue3();
+        drawHellFloor();
+    }
+    if (hellCount === 3) {
+        drawEscapeHole();
+        appearInHell(whiteBall);
+        appearInHell(whiteBall2);
+        dialogue4();
+        drawHellFloor();
+    }
+    if (hellCount === 4) {
+        drawEscapeHole();
+        appearInHell(whiteBall);
+        appearInHell(whiteBall2);
+        dialogue5();
+        drawHellFloor();
+    }
+    if (hellCount === 5) {
+        whiteBall.x = width / 2
+        whiteBall.y = height / 2
+        appearInHell(whiteBall);
+        dialogue6();
+    }
+
 
 }
 //make the pool game section
@@ -737,7 +773,158 @@ function dialogue2() {
 
     }
 }
+function dialogue3() {
+    let currentLine = thirdString[thirdStringIndex]
 
+    if (mouseIsPressed && d1 < 1 && source.x === whiteBall2.x) {
+        thirdStringIndex += 1;
+        d1 += 100
+        source.x = whiteBall.x
+        source.y = whiteBall.y - 30
+    }
+    if (mouseIsPressed && d1 < 1 && source.x === whiteBall.x) {
+        thirdStringIndex += 1;
+        d1 += 100
+        source.x = whiteBall2.x
+        source.y = whiteBall2.y - 30
+    }
+    //this is so it doesnt flip back and forth the whole time while the mouse is down
+    if (mouseIsPressed === false) {
+        d1 = 0
+    }
+
+
+    if (thirdString.length > thirdStringIndex) {
+        push();
+        textSize(12);
+        textAlign(CENTER, CENTER);
+        text(currentLine, source.x, source.y);
+        pop();
+    }
+    //this is where it starts the sequence
+    if (thirdString.length < thirdStringIndex) {
+        goBack();
+        overlapEscapeHole();
+        overlapSoul()
+        moveInHell();
+        soulHover();
+        standAllPlats();
+        drawSoulEater();
+        drawAllHellPlats();
+
+    }
+}
+function dialogue4() {
+    let currentLine = fourthString[fourthStringIndex]
+
+    if (mouseIsPressed && d1 < 1 && source.x === whiteBall2.x) {
+        fourthStringIndex += 1;
+        d1 += 100
+        source.x = whiteBall.x
+        source.y = whiteBall.y - 30
+    }
+    if (mouseIsPressed && d1 < 1 && source.x === whiteBall.x) {
+        fourthStringIndex += 1;
+        d1 += 100
+        source.x = whiteBall2.x
+        source.y = whiteBall2.y - 30
+    }
+    //this is so it doesnt flip back and forth the whole time while the mouse is down
+    if (mouseIsPressed === false) {
+        d1 = 0
+    }
+
+
+    if (fourthString.length > fourthStringIndex) {
+        push();
+        textSize(12);
+        textAlign(CENTER, CENTER);
+        text(currentLine, source.x, source.y);
+        pop();
+    }
+    //this is where it starts the sequence
+    if (fourthString.length < fourthStringIndex) {
+        goBack();
+        overlapEscapeHole();
+        overlapSoul()
+        moveInHell();
+        soulHover();
+        standAllPlats();
+        drawSoulEater();
+        drawAllHellPlats();
+
+    }
+}
+function dialogue5() {
+    let currentLine = fifthString[fifthStringIndex]
+
+    if (mouseIsPressed && d1 < 1 && source.x === whiteBall2.x) {
+        fifthStringIndex += 1;
+        d1 += 100
+        source.x = whiteBall.x
+        source.y = whiteBall.y - 30
+    }
+    if (mouseIsPressed && d1 < 1 && source.x === whiteBall.x) {
+        fifthStringIndex += 1;
+        d1 += 100
+        source.x = whiteBall2.x
+        source.y = whiteBall2.y - 30
+    }
+    //this is so it doesnt flip back and forth the whole time while the mouse is down
+    if (mouseIsPressed === false) {
+        d1 = 0
+    }
+
+
+    if (fifthString.length > fifthStringIndex) {
+        push();
+        textSize(12);
+        textAlign(CENTER, CENTER);
+        text(currentLine, source.x, source.y);
+        pop();
+    }
+    //this is where it starts the sequence
+    if (fifthString.length < fifthStringIndex) {
+        goBack();
+        overlapEscapeHole();
+        overlapSoul()
+        moveInHell();
+        soulHover();
+        standAllPlats();
+        drawSoulEater();
+        drawAllHellPlats();
+
+    }
+}
+function dialogue6() {
+    source.x = whiteBall.x
+    source.y = whiteBall.y
+    let currentLine = sixthString[sixthStringIndex]
+
+    if (mouseIsPressed && d1 < 1) {
+        sixthStringIndex += 1;
+        d1 += 100
+    }
+
+    //this is so it doesnt flip back and forth the whole time while the mouse is down
+    if (mouseIsPressed === false) {
+        d1 = 0
+    }
+
+
+    if (sixthString.length > sixthStringIndex) {
+        push();
+        textSize(12);
+        textAlign(CENTER, CENTER);
+        text(currentLine, source.x, source.y - 30);
+        pop();
+    }
+    //this is where it starts the sequence
+    if (sixthString.length < sixthStringIndex) {
+        whiteBall.s += 2;
+        whiteBall.fill = 254;
+    }
+}
 //allow the black ball to have brighter text
 function blackText() {
     push();
@@ -958,7 +1145,7 @@ function goBack() {
         //making changes
         hellCount += 1;
         soulEater.s += 10;
-        soulEater.acceleration.z += 0.005;
+        soulEater.acceleration.z += 0.003;
         //reset for source of dialogue
         source.x = 500;
         source.y = 560;
