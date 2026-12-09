@@ -9,9 +9,13 @@ let d1 = 0;
 let d2 = 0;
 //make a variable for jumping
 let j = 0;
+//make a variable for how many times youve been to hell
+let hellCount = 0;
 //make the dialogue strings
 let firstString = ["So you finally fell.", "Where is this...? What's even happening?", "Hell. And well, it seems they've decided theyre done with you.", "What are you talking about?", "You'll see real soon, trust me.", "Who are you?", "I'll tell you if you make it out alive first."]
 let firstStringIndex = 0;
+let secondString = ["Welcome back.", "What the hell was that!?", "One of these pricks' soul eaters.", "Does it really do what it says it does?", "You don't wanna know, I'm sure.", "Again, who are you?", "...", "Well? You said you'd say!", "You... and I too, we... are dead.", "...what?", "If that wasn't obvious to you, I don't know what to say. Ready yourself."]
+let secondStringIndex = 0;
 //make the source of the line of dialogue
 let source = {
     x: 500,
@@ -481,12 +485,20 @@ function draw() {
 //make the hell escape a game section
 function hell() {
     background(130, 140, 133)
-
-    appearInHell(whiteBall);
-    appearInHell(whiteBall2);
-    dialogue1();
-    drawHellFloor();
-
+    if (hellCount === 0) {
+        drawEscapeHole();
+        appearInHell(whiteBall);
+        appearInHell(whiteBall2);
+        dialogue1();
+        drawHellFloor();
+    }
+    if (hellCount === 1) {
+        drawEscapeHole();
+        appearInHell(whiteBall);
+        appearInHell(whiteBall2);
+        dialogue2();
+        drawHellFloor();
+    }
 
 }
 //make the pool game section
@@ -636,7 +648,45 @@ function dialogue1() {
         moveInHell();
         soulHover();
         standAllPlats();
-        drawEscapeHole();
+        drawSoulEater();
+        drawAllHellPlats();
+    }
+}
+function dialogue2() {
+    let currentLine = secondString[secondStringIndex]
+
+    if (mouseIsPressed && d1 < 1 && source.x === whiteBall2.x) {
+        secondStringIndex += 1;
+        d1 += 100
+        source.x = whiteBall.x
+        source.y = whiteBall.y - 30
+    }
+    if (mouseIsPressed && d1 < 1 && source.x === whiteBall.x) {
+        secondStringIndex += 1;
+        d1 += 100
+        source.x = whiteBall2.x
+        source.y = whiteBall2.y - 30
+    }
+    //this is so it doesnt flip back and forth the whole time while the mouse is down
+    if (mouseIsPressed === false) {
+        d1 = 0
+    }
+
+
+    if (secondString.length > secondStringIndex) {
+        push();
+        textSize(12);
+        textAlign(CENTER, CENTER);
+        text(currentLine, source.x, source.y);
+        pop();
+    }
+    //this is where it starts the sequence
+    if (secondString.length < secondStringIndex) {
+        goBack();
+        overlapEscapeHole();
+        moveInHell();
+        soulHover();
+        standAllPlats();
         drawSoulEater();
         drawAllHellPlats();
     }
@@ -757,7 +807,7 @@ function cueHit() {
         c += 1
     }
     //temporary reset measure
-    if (key === 'r') {
+    if (whiteBall.velocity.x < 0.01 && whiteBall.velocity.y < 0.01) {
         c = 0
     }
 }
@@ -793,10 +843,10 @@ function overlapEscapeHole() {
     let d = dist(escapeHole.x, escapeHole.y, whiteBall.x, whiteBall.y)
     let overlap = (d < 25 / 2 + whiteBall.s / 2);
     if (overlap) {
-        whiteBall.s *= 0.9
+        whiteBall.s *= 0.8
         whiteBall.velocity.y = (escapeHole.y - whiteBall.y) * 0.1
         whiteBall.velocity.x = (escapeHole.x - whiteBall.x) * 0.1
-        whiteBall.acceleration.y = 0.1
+        whiteBall.acceleration.y = 0
     }
 }
 //make a function for when the balls get sucked into the hole they get tallied to the rightr
@@ -851,6 +901,8 @@ function goBack() {
         whiteBall.s = 20;
         whiteBall.x = 250;
         whiteBall.y = 200;
+        firstStringIndex = 0;
+        hellCount += 1
         state = "pool"
     };
 }
