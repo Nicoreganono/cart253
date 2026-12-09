@@ -481,6 +481,33 @@ function draw() {
     else if (state === "hell") {
         hell();
     }
+    else if (state === "gameOver") {
+        gameOver();
+    }
+}
+//make a game over screen
+function gameOver() {
+    background("#610000");
+
+    push();
+    textAlign(CENTER);
+    fill("#ffffff");
+    textSize(48);
+    text("Torment awaits you for eternity.", width / 2, height / 2)
+    textSize(16);
+    text("...unless you press 'r' to try again.", width / 2, (height / 2) + 50)
+    pop();
+
+    //add an option to restart easily
+    if (keyIsPressed === true) {
+        if (key === 'r') {
+            state = "hell";
+            soulEater.x = 700;
+            soulEater.y = 500;
+            whiteBall.x = 200;
+            whiteBall.y = 590;
+        }
+    }
 }
 //make the hell escape a game section
 function hell() {
@@ -645,6 +672,7 @@ function dialogue1() {
     if (firstString.length < firstStringIndex) {
         goBack();
         overlapEscapeHole();
+        overlapSoul()
         moveInHell();
         soulHover();
         standAllPlats();
@@ -684,11 +712,13 @@ function dialogue2() {
     if (secondString.length < secondStringIndex) {
         goBack();
         overlapEscapeHole();
+        overlapSoul()
         moveInHell();
         soulHover();
         standAllPlats();
         drawSoulEater();
         drawAllHellPlats();
+
     }
 }
 
@@ -776,8 +806,6 @@ function moveInHell() {
 function soulHover() {
     soulEater.x += soulEater.velocity.x
     soulEater.y += soulEater.velocity.y
-    soulEater.velocity.x *= soulEater.acceleration.z
-    soulEater.velocity.y *= soulEater.acceleration.z
     soulEater.velocity.x = (whiteBall.x - soulEater.x) * soulEater.acceleration.z
     soulEater.velocity.y = (whiteBall.y - soulEater.y) * soulEater.acceleration.z
 }
@@ -826,6 +854,14 @@ function overlapBall(balla, ballb) {
         ballb.velocity.x = k
         balla.velocity.y = g
         ballb.velocity.y = h
+    }
+}
+//Make the soul eater able to eat the soul
+function overlapSoul() {
+    let d = dist(whiteBall.x, whiteBall.y, soulEater.x, soulEater.y)
+    let overlap = (d < whiteBall.s / 2 + soulEater.s / 2);
+    if (overlap) {
+        state = "gameOver"
     }
 }
 //make a function that makes the balls be sucked into the holes
@@ -901,8 +937,13 @@ function goBack() {
         whiteBall.s = 20;
         whiteBall.x = 250;
         whiteBall.y = 200;
-        firstStringIndex = 0;
-        hellCount += 1
+        //making changes
+        hellCount += 1;
+        soulEater.s += 10;
+        soulEater.acceleration.z += 0.005;
+        //reset for source of dialogue
+        source.x = 500;
+        source.y = 560;
         state = "pool"
     };
 }
