@@ -4,17 +4,18 @@
 let state = "pool";
 //make a variable for cue hit
 let c = 0;
+//make a variable for dialogue to be fluid
+let d1 = 0;
+let d2 = 0;
 //make a variable for jumping
 let j = 0;
 //make the dialogue strings
-let firstString1 = ["So you finally fell.", "Hell. And well, it seems they've decided theyre done with you.", "You'll see real soon, trust me.", "I'll tell you if you make it out alive first."]
-let firstString2 = ["Where is this...? What's even happening?", "What are you talking about?", "Who are you?"]
-let firstStringIndex1 = 0;
-let firstStringIndex2 = 0;
+let firstString = ["So you finally fell.", "Where is this...? What's even happening?", "Hell. And well, it seems they've decided theyre done with you.", "What are you talking about?", "You'll see real soon, trust me.", "Who are you?", "I'll tell you if you make it out alive first."]
+let firstStringIndex = 0;
 //make the source of the line of dialogue
 let source = {
-    x: undefined,
-    y: undefined,
+    x: 500,
+    y: 560,
 }
 //make holes
 let hole1 = {
@@ -89,7 +90,7 @@ let soulEater = {
         y: 0,
     },
     acceleration: {
-        z: 0.98
+        z: 0.01
     },
 }
 //make the 8 ball
@@ -345,6 +346,10 @@ let hellFloor = {
     fill: "darkblue"
 
 }
+let hellPlats = {
+
+
+}
 
 function setup() {
     createCanvas(700, 700);
@@ -360,12 +365,12 @@ function draw() {
 //make the hell escape a game section
 function hell() {
     background(130, 140, 133)
-    moveInHell();
+
     appearInHell(whiteBall);
     appearInHell(whiteBall2);
     dialogue1();
     drawHellFloor();
-    drawSoulEater();
+
 
 }
 //make the pool game section
@@ -453,31 +458,39 @@ function drawSoulEater() {
 }
 //allow dialogue to happen
 function dialogue1() {
-    let currentLine = firstString1[0]
-    let currentLine1 = firstString1[firstStringIndex1]
-    let currentLine2 = firstString2[firstStringIndex2]
-    function mouseClicked() {
+    let currentLine = firstString[firstStringIndex]
 
-        if (firstStringIndex1 === firstStringIndex2) {
-            firstStringIndex1 += 1
-            source.x = whiteBall.x
-            source.y = whiteBall.y
-            currentLine = currentLine1
-        }
-    } function mouseClicked() {
-        if (firstStringIndex1 > firstStringIndex2) {
-            firstStringIndex2 += 1
-            source.x = whiteBall2.x
-            source.y = whiteBall2.y
-            currentLine = currentLine2
-        }
+    if (mouseIsPressed && d1 < 1 && source.x === whiteBall2.x) {
+        firstStringIndex += 1;
+        d1 += 100
+        soulEater.fill = 100
+        source.x = whiteBall.x
+        source.y = whiteBall.y - 30
     }
-    push();
-    textSize(12);
-    textAlign(CENTER, CENTER);
-    text(currentLine, source.x, source.y);
-    pop();
+    if (mouseIsPressed && d1 < 1 && source.x === whiteBall.x) {
+        firstStringIndex += 1;
+        d1 += 100
+        soulEater.fill = 100
+        source.x = whiteBall2.x
+        source.y = whiteBall2.y - 30
+    }
+    if (mouseIsPressed === false) {
+        d1 = 0
+    }
 
+
+    if (firstString.length > firstStringIndex) {
+        push();
+        textSize(12);
+        textAlign(CENTER, CENTER);
+        text(currentLine, source.x, source.y);
+        pop();
+    }
+    if (firstString.length < firstStringIndex) {
+        moveInHell();
+        soulHover();
+        drawSoulEater();
+    }
 }
 
 //allow the black ball to have brighter text
@@ -554,11 +567,20 @@ function moveInHell() {
         //and this part to make sure it knows it already jumped
         j += 1
     }
-    if (whiteBall.y + 10 > hellFloor.y) {
+    if (whiteBall.y + 10 >= hellFloor.y) {
         whiteBall.velocity.y = 0
         whiteBall.y = hellFloor.y - 10
         j = 0
     }
+}
+//Make a function for the soul eater to move
+function soulHover() {
+    soulEater.x += soulEater.velocity.x
+    soulEater.y += soulEater.velocity.y
+    soulEater.velocity.x *= soulEater.acceleration.z
+    soulEater.velocity.y *= soulEater.acceleration.z
+    soulEater.velocity.x = (whiteBall.x - soulEater.x) * soulEater.acceleration.z
+    soulEater.velocity.y = (whiteBall.y - soulEater.y) * soulEater.acceleration.z
 }
 //Make the cue function with the white ball
 function cueHit() {
@@ -642,7 +664,7 @@ function goToHell() {
     if (whiteBall.s < 0.05) {
         whiteBall.s = 20;
         whiteBall.x = 200;
-        whiteBall.y = 50;
+        whiteBall.y = 590;
         state = "hell"
     };
 }
