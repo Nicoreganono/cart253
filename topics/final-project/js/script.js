@@ -83,7 +83,7 @@ let whiteBall2 = {
 let soulEater = {
     x: 600,
     y: 500,
-    s: 120,
+    s: 100,
     fill: "#360c06",
     velocity: {
         x: 0,
@@ -346,11 +346,122 @@ let hellFloor = {
     fill: "darkblue"
 
 }
-let hellPlats = {
-
-
+let hellPlat1 = {
+    x: 550,
+    y: 500,
+    l: 100,
+    h: 10,
+    velocity: {
+        x: -1,
+    }
 }
-
+let hellPlat2 = {
+    x: 350,
+    y: 500,
+    l: 100,
+    h: 10,
+    fill: 20,
+    velocity: {
+        x: -1,
+    }
+}
+let hellPlat3 = {
+    x: 150,
+    y: 500,
+    l: 100,
+    h: 10,
+    fill: 20,
+    velocity: {
+        x: -1,
+    }
+}
+let hellPlat4 = {
+    x: 550,
+    y: 400,
+    l: 100,
+    h: 10,
+    velocity: {
+        x: 1,
+    }
+}
+let hellPlat5 = {
+    x: 350,
+    y: 400,
+    l: 100,
+    h: 10,
+    fill: 20,
+    velocity: {
+        x: 1,
+    }
+}
+let hellPlat6 = {
+    x: 150,
+    y: 400,
+    l: 100,
+    h: 10,
+    fill: 20,
+    velocity: {
+        x: 1,
+    }
+}
+let hellPlat7 = {
+    x: 550,
+    y: 300,
+    l: 100,
+    h: 10,
+    velocity: {
+        x: -1,
+    }
+}
+let hellPlat8 = {
+    x: 350,
+    y: 300,
+    l: 100,
+    h: 10,
+    fill: 20,
+    velocity: {
+        x: -1,
+    }
+}
+let hellPlat9 = {
+    x: 150,
+    y: 300,
+    l: 100,
+    h: 10,
+    fill: 20,
+    velocity: {
+        x: -1,
+    }
+}
+let hellPlat10 = {
+    x: 550,
+    y: 200,
+    l: 100,
+    h: 10,
+    velocity: {
+        x: 1,
+    }
+}
+let hellPlat11 = {
+    x: 350,
+    y: 200,
+    l: 100,
+    h: 10,
+    fill: 20,
+    velocity: {
+        x: 1,
+    }
+}
+let hellPlat12 = {
+    x: 150,
+    y: 200,
+    l: 100,
+    h: 10,
+    fill: 20,
+    velocity: {
+        x: 1,
+    }
+}
 function setup() {
     createCanvas(700, 700);
 }
@@ -407,6 +518,21 @@ function drawHellFloor() {
     rect(hellFloor.x, hellFloor.y, hellFloor.l, hellFloor.h);
     pop();
 }
+function drawHellPlat(hellPlat) {
+    hellPlat.x += hellPlat.velocity.x
+    if (hellPlat.x > width) {
+        hellPlat.x = -100
+    }
+    if (hellPlat.x + 100 < 0) {
+        hellPlat.x = width
+    }
+    push();
+    noStroke();
+    fill(hellPlat.fill);
+    rect(hellPlat.x, hellPlat.y, hellPlat.l, hellPlat.h);
+    pop();
+
+}
 //give it a nice border
 function drawBorder() {
     push();
@@ -456,24 +582,23 @@ function drawSoulEater() {
     ellipse(soulEater.x, soulEater.y, soulEater.s);
     pop();
 }
-//allow dialogue to happen
+//allow dialogue to happen and to also trigger the platform sequence
 function dialogue1() {
     let currentLine = firstString[firstStringIndex]
 
     if (mouseIsPressed && d1 < 1 && source.x === whiteBall2.x) {
         firstStringIndex += 1;
         d1 += 100
-        soulEater.fill = 100
         source.x = whiteBall.x
         source.y = whiteBall.y - 30
     }
     if (mouseIsPressed && d1 < 1 && source.x === whiteBall.x) {
         firstStringIndex += 1;
         d1 += 100
-        soulEater.fill = 100
         source.x = whiteBall2.x
         source.y = whiteBall2.y - 30
     }
+    //this is so it doesnt flip back and forth the whole time while the mouse is down
     if (mouseIsPressed === false) {
         d1 = 0
     }
@@ -486,10 +611,12 @@ function dialogue1() {
         text(currentLine, source.x, source.y);
         pop();
     }
+    //this is where it starts the sequence
     if (firstString.length < firstStringIndex) {
         moveInHell();
         soulHover();
         drawSoulEater();
+        drawAllHellPlats();
     }
 }
 
@@ -713,6 +840,21 @@ function drawAllBalls() {
     drawBall(ball13);
     drawBall(ball14);
     drawBall(ball15);
+}
+//make a function for all the plats to appear
+function drawAllHellPlats() {
+    drawHellPlat(hellPlat1);
+    drawHellPlat(hellPlat2);
+    drawHellPlat(hellPlat3);
+    drawHellPlat(hellPlat4);
+    drawHellPlat(hellPlat5);
+    drawHellPlat(hellPlat6);
+    drawHellPlat(hellPlat7);
+    drawHellPlat(hellPlat8);
+    drawHellPlat(hellPlat9);
+    drawHellPlat(hellPlat10);
+    drawHellPlat(hellPlat11);
+    drawHellPlat(hellPlat12);
 }
 //make all the balls into one function for moving
 function moveAllBalls() {
